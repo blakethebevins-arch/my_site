@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blake's Movie Page</title>
+  <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body>
+
+<div class="banner" id="top-of-page">
+  <h1>Movies</h1>
+  <p>My favorite hobby, and the actors who keep winning Oscars.</p>
+  <a href="#winners">Oscar winners</a> |
+  <a href="#video">Video</a> |
+  <a href="#data">Data</a>
+</div>
+
+<div class="content">
+  <img src="images/oscar.svg" alt="Stylized golden Oscar-style statuette" class="hero-img">
+
+  <h2 id="winners">Actors With Multiple Oscars Since 1985</h2>
+  <p>Each actor below has won more than one acting Oscar since 1985. Their winning films are listed in order, first win to last (year is the ceremony year).</p>
+
+  <ul>
+    <li>Daniel Day-Lewis
+      <ol>
+        <li>My Left Foot (1990)</li>
+        <li>There Will Be Blood (2008)</li>
+        <li>Lincoln (2013)</li>
+      </ol>
+    </li>
+    <li>Frances McDormand
+      <ol>
+        <li>Fargo (1997)</li>
+        <li>Three Billboards Outside Ebbing, Missouri (2018)</li>
+        <li>Nomadland (2021)</li>
+      </ol>
+    </li>
+    <li>Sean Penn
+      <ol>
+        <li>Milk (2009)</li>
+        <li>Mystic River (2004)</li>
+        <li>One Battle After Another (2025)</li>
+      </ol>
+    </li>
+    <li>Tom Hanks
+      <ol>
+        <li>Philadelphia (1994)</li>
+        <li>Forrest Gump (1995)</li>
+      </ol>
+    </li>
+    <li>Jodie Foster
+      <ol>
+        <li>The Accused (1989)</li>
+        <li>The Silence of the Lambs (1992)</li>
+      </ol>
+    </li>
+    <li>Anthony Hopkins
+      <ol>
+        <li>The Silence of the Lambs (1992)</li>
+        <li>The Father (2021)</li>
+      </ol>
+    </li>
+    <li>Denzel Washington
+      <ol>
+        <li>Glory (1990)</li>
+        <li>Training Day (2002)</li>
+      </ol>
+    </li>
+    <li>Hilary Swank
+      <ol>
+        <li>Boys Don't Cry (2000)</li>
+        <li>Million Dollar Baby (2005)</li>
+      </ol>
+    </li>
+    <li>Michael Caine
+      <ol>
+        <li>Hannah and Her Sisters (1987)</li>
+        <li>The Cider House Rules (2000)</li>
+      </ol>
+    </li>
+    <li>Christoph Waltz
+      <ol>
+        <li>Inglourious Basterds (2010)</li>
+        <li>Django Unchained (2013)</li>
+      </ol>
+    </li>
+    <li>Cate Blanchett
+      <ol>
+        <li>The Aviator (2005)</li>
+        <li>Blue Jasmine (2014)</li>
+      </ol>
+    </li>
+    <li>Mahershala Ali
+      <ol>
+        <li>Moonlight (2017)</li>
+        <li>Green Book (2019)</li>
+      </ol>
+    </li>
+    <li>Emma Stone
+      <ol>
+        <li>La La Land (2017)</li>
+        <li>Poor Things (2024)</li>
+      </ol>
+    </li>
+  </ul>
+  <p><a href="#top-of-page">Back to top</a></p>
+</div>
+
+<div class="content" id="video">
+  <h2>Watch</h2>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/1GqfsoTvD-8"
+          title="YouTube video" frameborder="0" allowfullscreen></iframe>
+</div>
+
+<div class="content" id="data">
+  <h2>Interactive Data</h2>
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+  <tableau-viz id="tableauViz"
+    src="https://public.tableau.com/views/Oscardashboard_17098779521920/Dashboard1"
+    width="800" height="600" toolbar="bottom" hide-tabs>
+  </tableau-viz>
+  <p><small>Dashboard by Felix Ralphs, via Tableau Public. Some films made before 1970 are missing from its dataset.</small></p>
+</div>
+
+<div class="content">
+  <h2>More</h2>
+  <p><a href="app.html">Play my Debit or Credit web app</a></p>
+  <p><a href="index.html">&larr; Back to my professional site</a></p>
+</div>
+
+</body>
+</html>
