@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debit or Credit?</title>
+<style>
+  body { font-family: Verdana, sans-serif; background:#12263a; color:#fff; margin:0; text-align:center; }
+  .game { max-width:520px; margin:2rem auto; padding:1.5rem; background:#1d3a57; border-radius:12px; }
+  h1 { margin-top:0; }
+  .stats { display:flex; justify-content:space-between; margin-bottom:1rem; font-size:.95rem; }
+  .timer { height:10px; background:#0d1b2a; border-radius:5px; overflow:hidden; margin-bottom:1.2rem; }
+  #bar { height:100%; width:100%; background:#4cd18a; transition:width .1s linear; }
+  #question { font-size:1.25rem; min-height:4.5rem; }
+  .btns { display:flex; gap:1rem; justify-content:center; margin:1rem 0; }
+  button { font-size:1.1rem; padding:.8rem 1.6rem; border:0; border-radius:8px; cursor:pointer; color:#fff; }
+  #debit { background:#2c7a7b; } #credit { background:#b7791f; } #start { background:#4cd18a; color:#12263a; }
+  button:hover { filter:brightness(1.15); }
+  #feedback { min-height:2.4rem; font-weight:bold; }
+  .good { color:#7df0b0; } .bad { color:#ff8e8e; }
+  a { color:#ffe9a8; }
+</style>
+</head>
+<body>
+<div class="game">
+  <h1>Debit or Credit?</h1>
+  <div class="stats">
+    <span>Round: <b id="round">0</b>/10</span>
+    <span>Score: <b id="score">0</b></span>
+    <span>Streak: <b id="streak">0</b></span>
+    <span>Best: <b id="best">0</b></span>
+  </div>
+  <div class="timer"><div id="bar"></div></div>
+  <div id="question">Does each change go on the debit or credit side? You get 10 questions and 8 seconds each. Streaks earn bonus points.</div>
+  <div class="btns" id="choices" style="display:none">
+    <button id="debit">Debit</button>
+    <button id="credit">Credit</button>
+  </div>
+  <div id="feedback"></div>
+  <button id="start">Start game</button>
+  <p><a href="index.html">&larr; Back to my site</a></p>
+</div>
+
+<script>
+const BANK = [
+  ["Cash increases", "D"], ["Service Revenue increases", "C"], ["Rent Expense increases", "D"],
+  ["Accounts Payable increases", "C"], ["Accounts Receivable increases", "D"],
+  ["Common Stock increases", "C"], ["Equipment increases", "D"], ["Unearned Revenue increases", "C"],
+  ["Cash decreases", "C"], ["Dividends increase", "D"], ["Notes Payable decreases", "D"],
+  ["Inventory increases", "D"], ["Accumulated Depreciation increases", "C"],
+  ["Utilities Expense increases", "D"], ["Retained Earnings increases", "C"],
+  ["Accounts Receivable decreases", "C"], ["Accounts Payable decreases", "D"], ["Sales Revenue increases", "C"]
+];
+const TIME = 8000, ROUNDS = 10;
+let queue, current, round, score, streak, best = 0, started, timerId;
+const $ = id => document.getElementById(id);
+try { best = Number(localStorage.getItem("bestStreak")) || 0; } catch (e) {}
+$("best").textContent = best;
+
+function shuffle(a) { return a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]); }
+
+function startGame() {
+  queue = shuffle(BANK).slice(0, ROUNDS);
+  round = 0; score = 0; streak = 0;
+  $("start").style.display = "none"; $("choices").style.display = "flex";
+  next();
+}
+function next() {
+  if (round >= ROUNDS) return endGame();
+  current = queue[round++]; started = Date.now();
+  $("round").textContent = round; $("score").textContent = score; $("streak").textContent = streak;
+  $("question").textContent = current[0] + ": debit or credit?";
+  clearInterval(timerId);
+  timerId = setInterval(tick, 100);
+}
+function tick() {
+  const left = Math.max(0, 1 - (Date.now() - started) / TIME);
+  $("bar").style.width = left * 100 + "%";
+  $("bar").style.background = left < .3 ? "#ff8e8e" : "#4cd18a";
+  if (left === 0) answer(null);
+}
+function answer(choice) {
+  clearInterval(timerId);
+  const right = choice === current[1];
+  const fb = $("feedback");
+  if (right) {
+    streak++;
+    const speed = Math.round((1 - (Date.now() - started) / TIME) * 5);
+    const gained = 10 + speed + Math.min(streak, 5) * 2;
+    score += gained;
+    fb.className = "good"; fb.textContent = "Correct! +" + gained;
+    if (streak > best) { best = streak; $("best").textContent = best; try { localStorage.setItem("bestStreak", best); } catch (e) {} }
+  } else {
+    streak = 0;
+    fb.className = "bad";
+    fb.textContent = (choice === null ? "Time's up. " : "Not quite. ") + "Answer: " + (current[1] === "D" ? "Debit" : "Credit");
+  }
+  $("score").textContent = score; $("streak").textContent = streak;
+  setTimeout(() => { fb.textContent = ""; next(); }, 900);
+}
+function endGame() {
+  $("choices").style.display = "none"; $("bar").style.width = "0";
+  const rank = score >= 150 ? "Senior Accountant" : score >= 100 ? "Staff Accountant" : "Intern";
+  $("question").textContent = "Final score: " + score + ". Your rank: " + rank + ".";
+  $("start").textContent = "Play again"; $("start").style.display = "inline-block";
+}
+$("debit").onclick = () => answer("D");
+$("credit").onclick = () => answer("C");
+$("start").onclick = startGame;
+</script>
+</body>
+</html>
